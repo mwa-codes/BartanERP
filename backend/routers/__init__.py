@@ -1,0 +1,1 @@
+from .inventory_transaction import router as inventory_transaction_router

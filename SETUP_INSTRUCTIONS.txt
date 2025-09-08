@@ -1,0 +1,154 @@
+# BartanERP Setup Instructions (macOS, zsh)
+
+## 1. Prerequisites
+- macOS with zsh shell
+- Python 3.8 or newer (recommended)
+- Node.js (v18+ recommended) and npm
+- Homebrew (recommended for package management)
+
+---
+
+## 2. System Preparation
+
+### a. Install Xcode Command Line Tools (required for Python packages)
+```
+sudo rm -rf /Library/Developer/CommandLineTools
+xcode-select --install
+```
+- Wait for the installation to finish before continuing.
+
+### b. (Optional) Install Homebrew (if not already installed)
+```
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+```
+
+---
+
+## 3. Backend Setup (FastAPI)
+
+### a. Create and activate a Python virtual environment
+```
+cd backend
+python3 -m venv venv
+source venv/bin/activate
+```
+
+### b. Upgrade pip, setuptools, and wheel
+```
+pip install --upgrade pip setuptools wheel
+```
+
+### c. Install backend dependencies
+```
+pip install fastapi uvicorn sqlalchemy psycopg2-binary python-jose[cryptography] passlib[bcrypt]
+```
+
+### d. (Optional) Install PostgreSQL (for production)
+```
+brew install postgresql
+brew services start postgresql
+createdb bartanerp
+```
+- Update your `backend/database.py` with your PostgreSQL credentials if using Postgres.
+
+### e. Run the FastAPI backend
+- Using VS Code: Open Command Palette (⇧⌘P) → "Tasks: Run Task" → **Run FastAPI backend**
+- Or manually:
+```
+uvicorn main:app --reload
+```
+- Visit http://localhost:8000/docs to view the API docs.
+
+---
+
+## 4. Frontend Setup (React + Tailwind CSS)
+
+### a. Install frontend dependencies
+```
+cd ../frontend
+npm install
+```
+
+### b. Install Tailwind CSS
+```
+npm install -D tailwindcss postcss autoprefixer
+npx tailwindcss init -p
+```
+
+### c. Configure Tailwind
+- In `tailwind.config.js`, set:
+  ```js
+  content: ["./src/**/*.{js,jsx,ts,tsx}"]
+  ```
+- In `src/index.css`, add at the top:
+  ```css
+  @tailwind base;
+  @tailwind components;
+  @tailwind utilities;
+  ```
+
+### d. Start the React app
+```
+npm start
+```
+- Visit http://localhost:3000 to view the app.
+
+---
+
+## 5. Database Setup
+
+### a. SQLite (default, for quick start)
+- No extra setup needed. The database file will be created automatically.
+
+### b. PostgreSQL (recommended for production)
+- Install and start PostgreSQL as above.
+- Update your `backend/database.py` with your PostgreSQL connection string:
+  ```python
+  POSTGRES_URL = "postgresql://username:password@localhost:5432/bartanerp"
+  ```
+- Create the database tables (if using SQLAlchemy models):
+  ```python
+  from database import Base, engine
+  Base.metadata.create_all(bind=engine)
+  ```
+
+---
+
+## 6. (Optional) Environment Variables
+- Store sensitive info (like DB credentials) in a `.env` file and load them in your code using `os.getenv`.
+
+---
+
+## 7. Troubleshooting
+- If you get errors about missing headers (e.g., 'cstdlib' file not found), make sure Xcode Command Line Tools are installed and up to date.
+- If you get errors about Python versions, use Python 3.8 or newer.
+
+---
+
+## 8. Useful Commands
+- Activate backend venv:
+  ```
+  cd backend
+  source venv/bin/activate
+  ```
+- Start backend:
+  ```
+  uvicorn main:app --reload
+  ```
+- Start frontend:
+  ```
+  cd frontend
+  npm start
+  ```
+
+---
+
+# End of Instructions
+psql -U postgres -d bartanerp
+
+
+Implementing authentication?
+
+
+
+Implement authentication (JWT, user login, etc.)

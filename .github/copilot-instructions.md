@@ -1,0 +1,3 @@
+<!-- Use this file to provide workspace-specific custom instructions to Copilot. For more details, visit https://code.visualstudio.com/docs/copilot/copilot-customization#_use-a-githubcopilotinstructionsmd-file -->
+
+This workspace is for a full-stack ERP system for small aluminum manufacturing factories. Backend: FastAPI (Python) with PostgreSQL and SQLite, JWT authentication, modular routers. Frontend: React (TypeScript) with Tailwind CSS, PouchDB for offline/local-first storage and sync, authentication context, and page routes for all modules. Use recommended folder structures for both backend and frontend.

@@ -1,0 +1,79 @@
+# PostgreSQL Useful Commands (macOS, zsh)
+
+## Service Management
+
+```
+# Start PostgreSQL service
+brew services start postgresql
+
+# Stop PostgreSQL service
+brew services stop postgresql
+
+# Restart PostgreSQL service
+brew services restart postgresql
+
+# Check status of PostgreSQL service
+brew services list
+```
+
+## Database Management
+
+```
+# List all databases
+psql -U postgres -l
+
+# Create a new database
+createdb -U postgres dbname
+
+# Drop (delete) a database
+dropdb -U postgres dbname
+```
+
+## User (Role) Management
+
+```
+# List all users (roles)
+psql -U postgres -c "\du"
+
+# Create a new user
+createuser -U postgres newusername
+
+# Create a new user with superuser privileges
+createuser -U postgres -s newusername
+
+# Set or change a user's password (inside psql prompt)
+\password username
+```
+
+## Connecting to PostgreSQL
+
+```
+# Connect to a database as a user
+psql -U postgres -d dbname
+
+# Connect to default database
+psql -U postgres
+```
+
+## Inside the psql Prompt
+
+```
+-- List all databases
+\l
+
+-- List all tables in the current database
+\dt
+
+-- List all users (roles)
+\du
+
+-- Quit psql
+\q
+```
+
+## Data Directory (for reference)
+
+```
+# Default data directory (Homebrew)
+ls /usr/local/var/postgres
+```
